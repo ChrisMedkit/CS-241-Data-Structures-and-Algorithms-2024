@@ -66,6 +66,29 @@ A one-player console game on a 6x6 grid. The program places six ships at
 random, and you enter `x y` coordinates until every ship is sunk. Results
 are reported as Miss, Hit and sunk, or Already sunk.
 
+## How to Run
+
+Compile and run from each project folder using `g++` (C++17):
+
+```bash
+# MessageEncoder
+cd MessageEncoder && g++ -std=c++17 app.cpp -o message_encoder && ./message_encoder
+
+# PlayerRecords (expects players.txt in the working directory)
+cd PlayerRecords && g++ -std=c++17 app.cpp -o player_records && ./player_records
+
+# LinkedLists (SLinkedList compiles with g++; DLinkedList requires the template friend note below)
+cd LinkedLists && g++ -std=c++17 SLinkedList.cpp -o slist && ./slist
+
+# Battleship
+cd Battleship && g++ -std=c++17 battleship.cpp game.cpp -o battleship && ./battleship
+
+# VehicleInventory (work in progress; Project6_OldVersion.cpp has an earlier main())
+cd VehicleInventory && g++ -std=c++17 impFile.cpp Project6_OldVersion.cpp -o vehicle_inventory && ./vehicle_inventory
+```
+
+> **Note on `ArrayStack/` and `ArrayQueue/`:** `ArrayStack/project5 pt 2.cpp` and `ArrayQueue/project5 pt3.cpp` contain the template class implementations without a `main()` driver. `ArrayQueue` and `LinkedLists/DLinkedList.cpp` also trigger the Visual Studio `friend` template error on GCC/Clang (see below).
+
 ## Compiler notes
 
 - The code was written in **Visual Studio**. `ArrayQueue` and `DLinkedList`
